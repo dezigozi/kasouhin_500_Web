@@ -1413,7 +1413,7 @@ const DashboardView = ({
         </div>
       </div>
 
-      <div className="overflow-x-clip">
+      <div className="table-scroll overflow-auto max-h-[calc(100dvh-7rem)] custom-scrollbar">
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-slate-900 text-sm md:text-xl font-black text-white tracking-wide text-center">
@@ -1479,7 +1479,7 @@ const DashboardView = ({
                     <td key={month} className="px-2 md:px-6 py-4 border-l border-red-200">
                       <div className="space-y-2">
                         {isProductLevel ? (
-                          <div className="flex justify-between items-baseline">
+                          <div className="flex justify-between items-baseline gap-2">
                             <span className="text-[10px] font-black text-red-500">数量</span>
                             <div className="text-right">
                               <div className="font-mono font-black text-red-800 text-xs md:text-base">{q.toLocaleString()}</div>
@@ -1489,12 +1489,12 @@ const DashboardView = ({
                         ) : (
                           <>
                             {c > 0 && (
-                              <div className="flex justify-between items-baseline">
+                              <div className="flex justify-between items-baseline gap-2">
                                 <span className="text-[10px] font-black text-red-400">受注件数</span>
                                 <span className="font-mono font-black text-red-600 text-xs md:text-base">{c.toLocaleString()}件</span>
                               </div>
                             )}
-                            <div className="flex justify-between items-baseline">
+                            <div className="flex justify-between items-baseline gap-2">
                               <span className="text-[10px] font-black text-red-500">売上</span>
                               <div className="text-right">
                                 <div className="font-mono font-black text-red-800 text-xs md:text-base">{fmtAmt(s)}</div>
@@ -1502,7 +1502,7 @@ const DashboardView = ({
                               </div>
                             </div>
                             {showProfit && (
-                              <div className="flex justify-between items-baseline">
+                              <div className="flex justify-between items-baseline gap-2">
                                 <span className="text-[10px] font-black text-red-500">粗利</span>
                                 <div className="text-right">
                                   <div className="font-mono font-black text-emerald-600 text-xs md:text-base">{fmtAmt(p)}</div>
@@ -1569,8 +1569,8 @@ const DashboardView = ({
                       <td key={month} className="px-2 md:px-6 py-4 border-l border-slate-300 group-hover:bg-white/50">
                         <div className="space-y-2">
                           {isProductLevel ? (
-                            <div className="flex justify-between items-baseline">
-                              <span className="text-[10px] font-black text-slate-600">数量</span>
+                            <div className="flex justify-between items-baseline gap-2">
+                              <span className="text-[10px] font-black text-slate-600 whitespace-nowrap">数量</span>
                               <div className="text-right">
                                 <div className="font-mono font-black text-slate-700 text-xs md:text-base">{q.toLocaleString()}</div>
                                 {qoy !== null && <div className={`text-[10px] font-black flex items-center justify-end gap-0.5 ${parseFloat(qoy)>=0?'text-emerald-500':'text-rose-500'}`}>{parseFloat(qoy)>=0?<ArrowUpRight size={10}/>:<ArrowDownRight size={10}/>}{qoy}%</div>}
@@ -1579,21 +1579,21 @@ const DashboardView = ({
                           ) : (
                             <>
                               {c > 0 && (
-                                <div className="flex justify-between items-baseline">
+                                <div className="flex justify-between items-baseline gap-2">
                                   <span className="text-[10px] font-black text-slate-400">受注件数</span>
                                   <span className="font-mono font-black text-slate-500 text-xs md:text-base">{c.toLocaleString()}件</span>
                                 </div>
                               )}
-                              <div className="flex justify-between items-baseline">
-                                <span className="text-[10px] font-black text-slate-600">売上</span>
+                              <div className="flex justify-between items-baseline gap-2">
+                                <span className="text-[10px] font-black text-slate-600 whitespace-nowrap">売上</span>
                                 <div className="text-right">
                                   <div className="font-mono font-black text-slate-700 text-xs md:text-base">{fmtAmt(s)}</div>
                                   {yoy !== null && <div className={`text-[10px] font-black flex items-center justify-end gap-0.5 ${parseFloat(yoy)>=0?'text-emerald-500':'text-rose-500'}`}>{parseFloat(yoy)>=0?<ArrowUpRight size={10}/>:<ArrowDownRight size={10}/>}{yoy}%</div>}
                                 </div>
                               </div>
                               {showProfit && (
-                                <div className="flex justify-between items-baseline">
-                                  <span className="text-[10px] font-black text-slate-600">粗利</span>
+                                <div className="flex justify-between items-baseline gap-2">
+                                  <span className="text-[10px] font-black text-slate-600 whitespace-nowrap">粗利</span>
                                   <div className="text-right">
                                     <div className="font-mono font-black text-emerald-600 text-xs md:text-base">{fmtAmt(p)}</div>
                                     <div className="px-1.5 py-0.5 bg-emerald-50 text-emerald-700 rounded text-[10px] font-black mt-0.5 w-fit ml-auto border border-emerald-100">{calcMargin(p,s)}%</div>

@@ -73,9 +73,10 @@
   }
 
   /* メインコンテンツのスクロールを解除 */
-  .overflow-y-auto, .overflow-x-auto {
+  .overflow-y-auto, .overflow-x-auto, .table-scroll {
     overflow: visible !important;
   }
+  .table-scroll { max-height: none !important; }
 
   /* スクロールバー非表示 */
   ::-webkit-scrollbar { display: none !important; }
